@@ -1,0 +1,5 @@
+sources:
+  - id: demo-so
+    name: "Sistemi Operativi (demo)"
+    url: "http://localhost:8000/demo_board.html"
+    item_selector: "#avvisi li"

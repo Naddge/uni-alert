@@ -1,0 +1,24 @@
+[project]
+name = "unialert"
+version = "0.1.0"
+description = "Resilient, idempotent monitor for university notices with Telegram alerts, on AWS serverless."
+requires-python = ">=3.12"
+
+[tool.pytest.ini_options]
+pythonpath = ["src", "infra"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+ignore = ["B008"]
+
+[tool.ruff.lint.per-file-ignores]
+"src/unialert/classifier.py" = ["E501"]  # LLM prompt text
+"tests/*" = ["E501"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["unialert", "uni_alert_stack", "conftest"]

@@ -1,0 +1,10 @@
+{
+  "app": "python3 infra/app.py",
+  "watch": {
+    "include": ["src/**", "infra/**"]
+  },
+  "context": {
+    "telegramTokenParam": "/unialert/telegram-token",
+    "scheduleMinutes": 15
+  }
+}

@@ -1,0 +1,53 @@
+name: CI/CD
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+  id-token: write # for OIDC federation to AWS (no long-lived keys in GitHub)
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - uses: actions/setup-node@v4 # aws-cdk-lib needs Node for synthesis
+        with:
+          node-version: "20"
+      - run: pip install -r requirements-dev.txt
+      - run: ruff check .
+      - run: ruff format --check .
+      - run: pytest -v
+
+  deploy:
+    # Runs only on main, only after tests pass, and only once you have configured
+    # the repository variables below (Settings -> Secrets and variables -> Actions -> Variables).
+    needs: test
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push' && vars.AWS_DEPLOY_ROLE_ARN != ''
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION }}
+      - run: pip install -r requirements-dev.txt
+      - run: >
+          npx --yes aws-cdk@2 deploy --require-approval never
+          -c telegramChatId=${{ vars.TELEGRAM_CHAT_ID }}
+          ${{ vars.BEDROCK_MODEL_ID && format('-c bedrockModelId={0}', vars.BEDROCK_MODEL_ID) || '' }}
+          ${{ vars.ALARM_EMAIL && format('-c alarmEmail={0}', vars.ALARM_EMAIL) || '' }}

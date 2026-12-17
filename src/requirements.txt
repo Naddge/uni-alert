@@ -1,0 +1,5 @@
+# Runtime dependencies, bundled into the Lambda package.
+# boto3 is provided by the Lambda Python runtime and is intentionally not listed.
+requests>=2.32,<3
+beautifulsoup4>=4.12,<5
+PyYAML>=6.0,<7

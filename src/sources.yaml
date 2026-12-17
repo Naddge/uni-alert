@@ -1,0 +1,28 @@
+# Pages to monitor. Each source needs:
+#   id               stable identifier (used as DynamoDB key and metric dimension)
+#   name             shown in the notification
+#   url              page to fetch
+#   item_selector    CSS selector matching ONE element per notice
+#   title_selector   (optional) CSS selector inside the item for the title
+#   link_selector    (optional) CSS selector inside the item for the link, default "a"
+#   max_new_per_run  (optional) anomaly guardrail, default 10
+#
+# Find selectors with your browser's DevTools: right-click a notice -> Inspect ->
+# look for the repeated element wrapping each one.
+#
+# Be a good citizen: keep the schedule at 15 minutes or more, and check the
+# site's terms of use and robots.txt before adding it.
+
+sources:
+  - id: cdl-informatica-avvisi
+    name: "Avvisi CdL Informatica"
+    url: "https://www.example-university.it/informatica/avvisi"   # <-- replace
+    item_selector: "div.view-content .views-row"
+    title_selector: "h3"
+    link_selector: "a"
+
+  - id: prof-rossi-so
+    name: "Sistemi Operativi (Prof. Rossi)"
+    url: "https://www.example-university.it/docenti/rossi/sistemi-operativi"   # <-- replace
+    item_selector: "#avvisi li"
+    max_new_per_run: 5

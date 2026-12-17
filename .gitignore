@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.ruff_cache/
+cdk.out/
+cdk.context.json
+.env
+.DS_Store
+# credenziali OAuth (es. futura sorgente Classroom)
+credentials.json
+token.json
+*.pem
