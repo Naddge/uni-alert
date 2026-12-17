@@ -13,6 +13,22 @@ Cambio aula: la lezione di giovedì 21/01 si terrà in Aula B2.
 Apri avviso
 ```
 
+**Stack:** Python · AWS Lambda, SQS, DynamoDB, EventBridge, CloudWatch, Bedrock · AWS CDK · GitHub Actions (OIDC) · pytest + moto
+
+**Contents:** [Quick start](#quick-start) · [Architecture](#architecture) · [Design decisions](#design-decisions-and-trade-offs) · [Failure modes](#failure-modes) · [Limitations](#limitations) · [Running it](#running-it) · [Testing](#testing) · [Project layout](#project-layout) · [Future work](#future-work)
+
+## Quick start
+
+No AWS account needed (requires Python 3.12+ and `make`):
+
+```bash
+make install && . .venv/bin/activate
+make test   # unit, AWS integration (moto) and infrastructure tests
+make demo   # local fake notice board, polled every 10s
+```
+
+Then uncomment the third `<li>` in `examples/demo_board.html` and watch the alert appear. Full instructions, including real Telegram and AWS deployment, are in [Running it](#running-it).
+
 ---
 
 ## Architecture
